@@ -20,7 +20,7 @@ const sections = [
   { href: "/admin/configuracion", label: "Configuración", icon: Settings },
 ];
 
-const item = "press flex shrink-0 items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold";
+const item = "press flex shrink-0 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold";
 
 function Frame({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();

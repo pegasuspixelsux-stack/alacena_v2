@@ -16,9 +16,10 @@ export function CustomerLogin() {
 
   return (
     <LoginForm
+      cover={{ company: storeName, image: "/banners/familia.jpg" }}
       registerLink={{ href: "/registro", label: "Inscribirse como Mayorista" }}
-      title={`${storeName} mayorista`}
-      subtitle={`${storeName} mayorista`}
+      title="Ingreso mayorista"
+      subtitle="Precios por volumen e historial de tus pedidos."
       identifier={{ label: "Correo", type: "email", initial: "mayorista@demo.test" }}
       secretLabel="Contraseña"
       hint="Modo demostración: la contraseña es demo1234. Falta conectar la autenticación real."

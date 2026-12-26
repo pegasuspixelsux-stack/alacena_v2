@@ -32,7 +32,7 @@ export default function DriverRegistroPage() {
         </div>
       </header>
       <div className={`${container} py-6`}>
-        <div className="mx-auto mb-4 flex max-w-md flex-col gap-4 rounded-2xl bg-sand p-5 text-sm">
+        <div className="mx-auto mb-4 flex max-w-md flex-col gap-4 rounded-lg bg-sand p-5 text-sm">
           <section>
             <h2 className="font-bold">Sos independiente</h2>
             <ul className="mt-1 list-disc pl-5">
@@ -52,7 +52,7 @@ export default function DriverRegistroPage() {
             <p className="mt-1">Al repartir usá alguna identificación de delivery: la camiseta de tu empresa, un chaleco “Delivery” o el equipo de otra app. No hace falta logo ni color de Alacena.</p>
           </section>
         </div>
-        <div className="mx-auto max-w-md rounded-2xl bg-card p-5 shadow-card">
+        <div className="mx-auto max-w-md rounded-lg bg-card p-5 shadow-card">
           {isSent ? (
             <div className="flex flex-col gap-4">
               <h2 className="text-lg font-bold">Solicitud enviada</h2>

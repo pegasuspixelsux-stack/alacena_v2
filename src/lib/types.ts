@@ -1,6 +1,17 @@
 /** Shapes mirror the Firestore collections: products, orders, drivers, delivery_bids. */
 
-export type CategoryId = "cafe-te" | "frutas" | "verduras" | "carnes";
+export type CategoryId =
+  | "frutas"
+  | "verduras"
+  | "lacteos"
+  | "panaderia"
+  | "carniceria"
+  | "quesos-fiambres"
+  | "comidas"
+  | "almacen"
+  | "golosinas"
+  | "limpieza"
+  | "electro";
 
 export type ProductTag = "oferta" | "popular" | "tendencia" | "nuevo" | "tienda";
 

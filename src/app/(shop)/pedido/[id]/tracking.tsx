@@ -26,7 +26,7 @@ export function Tracking({ id }: { id: string }) {
 
   if (!order || !canView) {
     return (
-      <Shell hasSearch={false}>
+      <Shell>
         <div className={container}>
           <PageTitle title="Seguimiento" backHref="/pedidos" />
           {isReady && (
@@ -43,12 +43,12 @@ export function Tracking({ id }: { id: string }) {
   const current = reached[order.status];
 
   return (
-    <Shell active="pedidos" mobileNav={false} hasSearch={false}>
+    <Shell active="pedidos" mobileNav={false}>
       <div className={container}>
         <PageTitle title={`Pedido ${order.id}`} backHref="/pedidos" />
         <div className="grid items-start gap-4 lg:grid-cols-2 lg:gap-8">
           <div className="flex flex-col gap-4">
-            <section aria-label="Repartidor" className="flex items-center gap-3 rounded-2xl bg-card p-4 shadow-card">
+            <section aria-label="Repartidor" className="flex items-center gap-3 rounded-lg bg-card p-4 shadow-card">
               {driver ? (
                 <>
                   <Avatar name={driver.name} size="lg" tooltip={false} />
@@ -63,8 +63,8 @@ export function Tracking({ id }: { id: string }) {
               )}
             </section>
 
-            <section aria-label="Estado" className="on-dark rounded-2xl bg-brand p-5 text-card shadow-card">
-              <p className="mb-5 inline-block rounded-full bg-sun px-3 py-1 text-xs font-bold text-ink">{statusLabel[order.status]}</p>
+            <section aria-label="Estado" className="on-dark rounded-lg bg-brand p-5 text-card shadow-card">
+              <p className="mb-5 inline-block rounded-lg bg-sun px-3 py-1 text-xs font-bold text-ink">{statusLabel[order.status]}</p>
               {order.status === "problema" && <p className="mb-5 text-sm font-semibold">{order.issueReason}</p>}
           <ol>
             {steps.map((step, index) => {
@@ -72,7 +72,7 @@ export function Tracking({ id }: { id: string }) {
               return (
                 <li key={step} aria-current={index === current ? "step" : undefined} className="relative flex gap-4 pb-7 last:pb-0">
                   {index < steps.length - 1 && <span aria-hidden className={`absolute top-6 bottom-0 left-[0.6875rem] border-l-2 border-dotted ${index < current ? "border-bright" : "border-card/30"}`} />}
-                  <span aria-hidden className={`grid size-6 shrink-0 place-items-center rounded-full ${done ? "bg-bright" : "border-2 border-card/40"}`}>
+                  <span aria-hidden className={`grid size-6 shrink-0 place-items-center rounded-lg ${done ? "bg-bright" : "border-2 border-card/40"}`}>
                     {done && <Check size={14} strokeWidth={3} className="text-ink" />}
                   </span>
                   <span className={`text-sm font-semibold ${done ? "" : "text-card/80"}`}>{step}</span>
@@ -84,7 +84,7 @@ export function Tracking({ id }: { id: string }) {
           </div>
 
           <div className="flex flex-col gap-4">
-            <section className="rounded-2xl bg-card p-5 shadow-card">
+            <section className="rounded-lg bg-card p-5 shadow-card">
               <h2 className="mb-3 font-bold">Tu pedido</h2>
               <ul className="mb-4 flex flex-col gap-1.5 text-sm">
                 {order.items.map((item) => (
@@ -96,7 +96,7 @@ export function Tracking({ id }: { id: string }) {
               </ul>
               <Totals subtotal={order.subtotal} delivery={order.deliveryFee} total={order.total} />
             </section>
-            <section className="rounded-2xl bg-card p-5 shadow-card">
+            <section className="rounded-lg bg-card p-5 shadow-card">
               <h2 className="font-bold">Entrega</h2>
               <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
                 <dt className="text-quiet">Dirección</dt><dd>{order.address || "Borrada al entregar"}</dd>

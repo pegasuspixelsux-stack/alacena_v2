@@ -2,7 +2,7 @@ import { IconButton } from "@astryxdesign/core/IconButton";
 import { ChevronLeft } from "lucide-react";
 
 /** The fluid page container every storefront screen uses. */
-export const container = "mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8";
+export const container = "mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8";
 
 export function PageTitle({ title, backHref, action }: { title: string; backHref?: string; action?: React.ReactNode }) {
   return (

@@ -44,7 +44,7 @@ export default function CheckoutPage() {
   }
 
   return (
-    <Shell mobileNav={false} hasSearch={false}>
+    <Shell mobileNav={false}>
       <div className={container}>
         <PageTitle title="Pago" backHref="/carrito" />
         {count === 0 ? (
@@ -55,14 +55,14 @@ export default function CheckoutPage() {
           <div className="grid items-start gap-5 lg:grid-cols-12 lg:gap-8">
             <div className="min-w-0 lg:col-span-8">
               {!account && !isGuest ? (
-                <div className="flex flex-col gap-3 rounded-2xl bg-card p-5 shadow-card">
+                <div className="flex flex-col gap-3 rounded-lg bg-card p-5 shadow-card">
                   <h2 className="text-lg font-bold">¿Cómo quieres comprar?</h2>
                   <p className="text-sm text-quiet">No necesitas una cuenta. Como invitado no guardamos tu historial y tus datos se borran al entregar.</p>
                   <Button label="Comprar como Invitado" variant="primary" size="lg" width="100%" onClick={() => setGuest(true)} />
                   <Button label="Soy mayorista: Iniciar Sesión" size="lg" width="100%" href="/login?next=/checkout" />
                 </div>
               ) : (
-                <form noValidate onSubmit={confirm} className="flex flex-col gap-4 rounded-2xl bg-card p-5 shadow-card">
+                <form noValidate onSubmit={confirm} className="flex flex-col gap-4 rounded-lg bg-card p-5 shadow-card">
                   <h2 className="text-lg font-bold">Datos de entrega</h2>
                   <TextInput label="Nombre" autoComplete="name" isRequired value={name} onChange={(v) => setForm({ ...form, name: v })} status={missing(name)} />
                   <TextInput label="Teléfono / WhatsApp" type="tel" autoComplete="tel" isRequired value={phone} onChange={(v) => setForm({ ...form, phone: v })} status={missing(phone)} />
@@ -80,7 +80,7 @@ export default function CheckoutPage() {
                 </form>
               )}
             </div>
-            <section aria-label="Resumen" className="rounded-2xl bg-card p-4 shadow-card lg:sticky lg:top-6 lg:col-span-4">
+            <section aria-label="Resumen" className="rounded-lg bg-card p-4 shadow-card lg:sticky lg:top-6 lg:col-span-4">
               <h2 className="mb-3 font-bold">Resumen</h2>
               <ul className="mb-3 flex flex-col gap-1.5 text-sm">
                 {lines.map(({ product, quantity, price }) => (

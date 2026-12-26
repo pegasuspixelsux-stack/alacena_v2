@@ -49,26 +49,22 @@ for (const viewport of viewports) {
     const topNav = page.getByRole("navigation", { name: "Secciones" });
 
     await open(page, "/");
-    await expect(page.getByRole("link", { name: "Ingresar" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Ingresar" })).toBeVisible();
     await expect(page.getByText(/Hola,/)).toHaveCount(0);
     await expect(bottomNav).toBeVisible({ visible: isMobile });
     await expect(topNav).toBeVisible({ visible: !isMobile });
-    // Home shows swipeable rows; the grid lives in the catalog.
-    await expect(page.getByTestId("product-row")).toHaveCount(2);
+    // The home page shows each product once; the full grid lives in the catalog.
+    await expect(page.getByTestId("weekly-offers").locator("li")).toHaveCount(6);
+    await expect(page.getByTestId("reasons").locator("li")).toHaveCount(4);
     await open(page, "/productos");
     const columns = await page.getByTestId("product-grid").evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length);
     expect(columns).toBe(viewport.columns);
     await open(page, "/");
 
-    // The category circles straddle the header surface: its lower edge crosses their middle.
-    const circle = (await page.getByTestId("category-circle").first().boundingBox())!;
-    const surface = (await page.locator("[aria-hidden].bg-brown").boundingBox())!;
-    expect(Math.abs(surface.y + surface.height - (circle.y + circle.height / 2))).toBeLessThanOrEqual(2);
-
     for (const [path, name] of [["/", "inicio"], ["/productos", "productos"], ["/producto/1", "producto"], ["/carrito", "carrito"], ["/pedidos", "pedidos"]]) {
       if (path === "/carrito") {
         await open(page, "/");
-        await page.getByRole("button", { name: "Agregar Aguacate Hass al carrito" }).click();
+        await page.getByRole("button", { name: "Agregar Aguacate Hass al carrito" }).first().click();
       }
       await open(page, path);
       expect(await overflowing(page), path).toEqual([]);
@@ -92,8 +88,8 @@ test("visitante: navega sin iniciar sesión y compra como invitado", async ({ pa
   }
   await open(page, "/");
   await expect(page.getByRole("link", { name: "Alacena" })).toBeVisible();
-  await page.getByRole("button", { name: "Frutas" }).click();
-  await page.getByRole("button", { name: "Agregar Fresas frescas al carrito" }).click();
+  await page.getByRole("button", { name: "Frutas", exact: true }).first().click();
+  await page.getByRole("button", { name: "Agregar Fresas frescas al carrito" }).first().click();
   await page.getByRole("button", { name: /Carrito$/ }).click();
   const drawer = page.getByRole("dialog", { name: "Tu carrito" });
   await expect(drawer.getByText("Fresas frescas")).toBeVisible();
@@ -102,7 +98,7 @@ test("visitante: navega sin iniciar sesión y compra como invitado", async ({ pa
   await expect(page).toHaveURL(/\/checkout$/);
   // Going back must not bring the drawer back with it.
   await page.goBack();
-  await expect(page.getByRole("button", { name: "Frutas" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Frutas", exact: true }).first()).toBeVisible();
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await page.goForward();
 
@@ -136,7 +132,7 @@ test("las zonas privadas redirigen a su inicio de sesión", async ({ page }) => 
 
 test("iniciar sesión al pagar conserva el carrito", async ({ page }) => {
   await open(page, "/");
-  await page.getByRole("button", { name: "Agregar Aguacate Hass al carrito" }).click();
+  await page.getByRole("button", { name: "Agregar Aguacate Hass al carrito" }).first().click();
   await open(page, "/checkout");
   await page.getByRole("main").getByRole("link", { name: "Soy mayorista: Iniciar Sesión" }).click();
   await page.getByLabel("Contraseña").fill("demo1234");

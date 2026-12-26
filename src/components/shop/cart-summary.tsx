@@ -31,9 +31,9 @@ export function CartLines() {
             layout="position"
             exit={{ opacity: 0, transform: "translateX(-24px)" }}
             transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-            className="flex items-center gap-3 rounded-2xl bg-card p-2.5 shadow-card"
+            className="flex items-center gap-3 rounded-lg bg-card p-2.5 shadow-card"
           >
-            <Image src={product.image} alt="" width={64} height={64} unoptimized={!isLocalPhoto(product.image)} className="size-16 rounded-xl object-cover" />
+            <Image src={product.image} alt="" width={64} height={64} unoptimized={!isLocalPhoto(product.image)} className="size-16 rounded-lg object-cover" />
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-semibold">{product.name}</p>
               <p className="text-sm font-bold text-cta">{formatMoney(price * quantity)}</p>

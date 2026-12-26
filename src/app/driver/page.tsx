@@ -58,7 +58,7 @@ function Earnings({ driverId }: { driverId: string }) {
 
   return (
     <div role="tabpanel" className="grid items-start gap-4 lg:grid-cols-2 lg:gap-8">
-      <section aria-label="Hoy" className="rounded-2xl bg-card p-5 shadow-card">
+      <section aria-label="Hoy" className="rounded-lg bg-card p-5 shadow-card">
         <h2 className="font-bold">Hoy</h2>
         <p className="mt-2 text-3xl font-extrabold tabular-nums">{formatMoney(sumRates(todayOrders))}</p>
         <p className="text-sm text-quiet">
@@ -76,7 +76,7 @@ function Earnings({ driverId }: { driverId: string }) {
         ))}
       </section>
 
-      <section aria-label="Días liquidados" className="rounded-2xl bg-card p-5 shadow-card">
+      <section aria-label="Días liquidados" className="rounded-lg bg-card p-5 shadow-card">
         <h2 className="mb-2 font-bold">Días liquidados</h2>
         {history.length === 0 && <p className="text-sm text-quiet">Aún no hay pagos registrados.</p>}
         <ul>
@@ -145,11 +145,11 @@ function Dashboard() {
     <main className="min-h-dvh pb-8">
       <header className="border-b border-line bg-canvas pt-[env(safe-area-inset-top,0px)]">
         <div className={`${container} flex items-center gap-3 py-4`}>
-          <span className="rounded-full bg-card">
+          <span className="rounded-lg bg-card">
             <Avatar name={driver.name} size="lg" tooltip={false} />
           </span>
           <h1 className="min-w-0 flex-1 truncate text-lg font-bold md:text-2xl">Hola, {driver.name.split(" ")[0]}</h1>
-          <button type="button" aria-label="Cerrar sesión" className="press grid size-11 place-items-center rounded-full bg-sand" onClick={signOutDriver}>
+          <button type="button" aria-label="Cerrar sesión" className="press grid size-11 place-items-center rounded-lg bg-sand" onClick={signOutDriver}>
             <LogOut size={18} />
           </button>
         </div>
@@ -179,7 +179,7 @@ function Dashboard() {
 
       <div className={`${container} grid grid-cols-1 items-start gap-4 lg:grid-cols-12 lg:gap-8 ${tab === "ganancias" || isOffering ? "hidden" : ""}`}>
         <div className="flex flex-col gap-3 lg:col-span-4">
-          <div className="flex items-center justify-between gap-3 rounded-2xl bg-card p-4 shadow-card">
+          <div className="flex items-center justify-between gap-3 rounded-lg bg-card p-4 shadow-card">
             <div>
               <p className="font-bold">{driver.isOnline ? "En línea" : "Desconectado"}</p>
               <p className="text-sm text-quiet">{driver.isOnline ? "Puedes aceptar envíos" : "Actívate para ver pedidos"}</p>
@@ -187,7 +187,7 @@ function Dashboard() {
             <Switch label="Disponible para repartir" isLabelHidden value={driver.isOnline} onChange={(online) => actions.setOnline(driver.id, online)} />
           </div>
 
-          <Link href="/driver/tarifas" className="press flex items-center justify-between gap-3 rounded-2xl bg-card p-4 text-sm shadow-card">
+          <Link href="/driver/tarifas" className="press flex items-center justify-between gap-3 rounded-lg bg-card p-4 text-sm shadow-card">
             <span>Tu tarifa fija: <strong className="tabular-nums">{formatMoney(driver.flatRateUpTo15Km)}</strong></span>
             <span className="font-semibold text-brand">Cambiar</span>
           </Link>
@@ -198,10 +198,10 @@ function Dashboard() {
             {assigned.map((order) => {
               const step = nextStep[order.status];
               return (
-                <article key={order.id} className="rounded-2xl border-2 border-cta bg-card p-4 shadow-card">
+                <article key={order.id} className="rounded-lg border-2 border-cta bg-card p-4 shadow-card">
                   <div className="flex items-center justify-between gap-3">
                     <h2 className="font-bold">Pedido {order.id}</h2>
-                    <span className="rounded-full bg-cta-soft px-3 py-1 text-xs font-bold">{statusLabel[order.status]}</span>
+                    <span className="rounded-lg bg-cta-soft px-3 py-1 text-xs font-bold">{statusLabel[order.status]}</span>
                   </div>
                   <Route order={order} />
                   <p className="mt-2 text-sm text-quiet">{order.customerName}, {order.address}</p>
@@ -215,7 +215,7 @@ function Dashboard() {
               );
             })}
             {waiting.map((bid) => (
-              <article key={bid.id} className="rounded-2xl bg-card p-4 shadow-card">
+              <article key={bid.id} className="rounded-lg bg-card p-4 shadow-card">
                 <div className="flex justify-between gap-3">
                   <h2 className="font-bold">Pedido {bid.orderId}</h2>
                   <span className="text-sm font-semibold text-quiet">{bid.status === "pending" ? "Pendiente" : "No elegida"}</span>

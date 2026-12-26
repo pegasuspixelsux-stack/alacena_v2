@@ -23,7 +23,7 @@ function RateForm() {
     <main className={`${container} min-h-dvh pt-[env(safe-area-inset-top,0px)] pb-8`}>
       <PageTitle title="Mi tarifa" backHref="/driver" />
       <form
-        className="flex max-w-md flex-col gap-4 rounded-2xl bg-card p-5 shadow-card"
+        className="flex max-w-md flex-col gap-4 rounded-lg bg-card p-5 shadow-card"
         onSubmit={(event) => {
           event.preventDefault();
           if (rate <= 0) return;

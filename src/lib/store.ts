@@ -39,7 +39,7 @@ export interface State {
   criterion: AssignCriterion;
 }
 
-const KEY = "alacena:v6";
+const KEY = "alacena:v10";
 
 const initial: State = {
   products: seed.products,

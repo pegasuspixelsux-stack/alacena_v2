@@ -64,7 +64,7 @@ export function Pipeline() {
       {pipeline.map((status) => {
         const column = orders.filter((o) => o.status === status);
         return (
-          <section key={status} aria-label={statusLabel[status]} className="min-w-0 rounded-2xl bg-line/60 p-2">
+          <section key={status} aria-label={statusLabel[status]} className="min-w-0 rounded-lg bg-line/60 p-2">
             <h2 className="flex justify-between px-2 py-1 text-sm font-bold">
               <span>{statusLabel[status]}</span>
               <span className="tabular-nums text-quiet">{column.length}</span>
@@ -72,7 +72,7 @@ export function Pipeline() {
             <ul className="flex flex-col gap-2">
               {column.map((order) => (
                 <motion.li key={order.id} initial={{ opacity: 0, transform: "translateY(6px)" }} animate={{ opacity: 1, transform: "translateY(0px)" }} transition={{ duration: 0.2, ease: "easeOut" }}>
-                  <button type="button" onClick={() => setOpen(order.id)} className="press block w-full rounded-xl bg-card p-3 text-left text-sm shadow-card">
+                  <button type="button" onClick={() => setOpen(order.id)} className="press block w-full rounded-lg bg-card p-3 text-left text-sm shadow-card">
                     <span className="flex justify-between gap-2 font-bold"><span>{order.id}</span><span className="tabular-nums">{formatMoney(order.total)}</span></span>
                     <span className="block truncate">{order.customerName}</span>
                     <span className="block text-quiet">{kind(order)}, {formatItems(order.items.reduce((n, i) => n + i.quantity, 0))}</span>

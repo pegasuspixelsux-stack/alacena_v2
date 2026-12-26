@@ -28,7 +28,7 @@ function Wholesale() {
   }
 
   return (
-    <Shell active="mayorista" mobileHeader isCartOpen={isCartOpen} onCartOpenChange={setCartOpen}>
+    <Shell active="mayorista" isCartOpen={isCartOpen} onCartOpenChange={setCartOpen}>
       <div className={container}>
         <PageTitle title="Zona mayorista" />
         {!isWholesale ? (
@@ -39,7 +39,7 @@ function Wholesale() {
           <>
             <section aria-label="Pedidos rápidos" className="grid gap-4 md:grid-cols-2">
               {reorderLists.map((list) => (
-                <div key={list.id} className="rounded-2xl bg-card p-5 shadow-card">
+                <div key={list.id} className="rounded-lg bg-card p-5 shadow-card">
                   <h2 className="font-bold">{list.name}</h2>
                   <ul className="my-3 text-sm text-quiet">
                     {list.lines.map(([id, quantity]) => {
@@ -57,7 +57,7 @@ function Wholesale() {
                 Tu nivel: {tiers.find((t) => t.id === account?.tierId)?.name}, {discount}% de descuento
               </h2>
               <p className="mb-3 text-sm text-quiet">El descuento ya está aplicado en toda la tienda.</p>
-              <div className="overflow-x-auto rounded-2xl bg-card p-4 shadow-card">
+              <div className="overflow-x-auto rounded-lg bg-card p-4 shadow-card">
                 <table className="w-full min-w-[30rem] text-left text-sm tabular-nums">
                   <thead className="text-quiet">
                     <tr className="border-b border-line">

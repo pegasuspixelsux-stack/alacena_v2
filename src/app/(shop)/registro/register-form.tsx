@@ -32,10 +32,10 @@ export function RegisterForm() {
   }
 
   return (
-    <Shell hasSearch={false}>
+    <Shell>
       <div className={container}>
         <PageTitle title="Inscribirse como Mayorista" backHref="/" />
-        <form onSubmit={submit} className="flex max-w-md flex-col gap-4 rounded-2xl bg-card p-5 shadow-card">
+        <form onSubmit={submit} className="flex max-w-md flex-col gap-4 rounded-lg bg-card p-5 shadow-card">
           <TextInput label="Nombre del negocio" autoComplete="name" value={form.name} onChange={(name) => setForm({ ...form, name })} />
           <TextInput label="Correo" type="email" autoComplete="email" value={form.email} onChange={(email) => setForm({ ...form, email })} status={error ? { type: "error", message: error } : undefined} />
           <TextInput label="Teléfono / WhatsApp" type="tel" autoComplete="tel" value={form.phone} onChange={(phone) => setForm({ ...form, phone })} />

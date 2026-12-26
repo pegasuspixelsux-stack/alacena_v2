@@ -30,7 +30,7 @@ export function ProductDetail({ id }: { id: string }) {
 
   if (!product) {
     return (
-      <Shell mobileHeader>
+      <Shell>
         <Empty title="Este producto ya no está disponible.">
           <Button label="Volver al inicio" variant="primary" href="/" />
         </Empty>
@@ -45,10 +45,10 @@ export function ProductDetail({ id }: { id: string }) {
     .slice(0, 5);
 
   return (
-    <Shell mobileNav={false} isCartOpen={isCartOpen} onCartOpenChange={setCartOpen}>
-      <div className="lg:mx-auto lg:grid lg:w-full lg:max-w-7xl lg:grid-cols-12 lg:gap-10 lg:px-8 lg:pt-8">
+    <Shell category={product.categoryId} mobileNav={false} isCartOpen={isCartOpen} onCartOpenChange={setCartOpen}>
+      <div className="pt-4 lg:mx-auto lg:grid lg:w-full lg:max-w-[1440px] lg:grid-cols-12 lg:gap-10 lg:px-8 lg:pt-8">
         <div className="relative lg:col-span-6">
-          <div className="relative aspect-[5/4] max-h-[60dvh] w-full overflow-hidden rounded-b-[2rem] md:aspect-video lg:sticky lg:top-6 lg:aspect-square lg:max-h-none lg:rounded-3xl">
+          <div className="relative aspect-[5/4] max-h-[60dvh] w-full overflow-hidden rounded-b-lg md:aspect-video lg:sticky lg:top-6 lg:aspect-square lg:max-h-none lg:rounded-lg">
             <Image src={product.image} alt={product.name} fill unoptimized={!isLocalPhoto(product.image)} sizes="(min-width: 64rem) 50vw, 100vw" preload className="object-cover" />
           </div>
           <div className="absolute inset-x-4 top-[calc(1rem+env(safe-area-inset-top,0px))] flex justify-between lg:top-4">
@@ -75,13 +75,13 @@ export function ProductDetail({ id }: { id: string }) {
             </p>
           )}
           {isWholesale && (
-            <p className="mt-4 rounded-2xl bg-cta-soft p-3 text-sm font-semibold">
+            <p className="mt-4 rounded-lg bg-cta-soft p-3 text-sm font-semibold">
               Precio mayorista con {discount}% de descuento. Al detal: <s>{formatMoney(product.price)}</s>
             </p>
           )}
 
           {/* One add bar: pinned to the bottom on phones, inline from md up. */}
-          <div className="fixed inset-x-0 bottom-0 z-20 flex items-center gap-3 rounded-t-3xl bg-card px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] shadow-float md:static md:mt-5 md:rounded-2xl md:p-3 md:shadow-card">
+          <div className="fixed inset-x-0 bottom-0 z-20 flex items-center gap-3 rounded-t-lg bg-card px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] shadow-float md:static md:mt-5 md:rounded-lg md:p-3 md:shadow-card">
             <IconButton label="Menos cantidad" icon={<Minus size={16} />} isDisabled={quantity === 1} onClick={() => setQuantity(quantity - 1)} />
             <span className="w-8 text-center font-bold tabular-nums">{quantity}</span>
             <IconButton label="Más cantidad" icon={<Plus size={16} />} onClick={() => setQuantity(quantity + 1)} />

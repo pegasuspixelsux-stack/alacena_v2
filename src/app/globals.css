@@ -27,17 +27,28 @@
   --cta-hover: #9e0c24; /* deep fire red */
   --cta-soft: #fde8ea; /* pale fire red */
   --highlight: #71d5f4; /* aqua 300: logo, icons and buttons on royal */
-  --bg-page: #eee7fd; /* royal 50 */
-  --surface-tint: #ddd0fb; /* royal 100 */
-  --surface-white: #ffffff;
+  --bg-page: #f4f4f6; /* smoke white: every page, dashboards too */
+  --surface-tint: #e9e9ed; /* neutral tile */
+  --surface-white: #fdfdfc; /* soft white: cards, bars, inputs */
   --text-primary: #0c0221; /* royal 950 */
   --text-muted: #3c0561; /* indigo 800 */
-  --line: #ddd0fb; /* royal 100 */
+  --line: #e3e3e8; /* neutral divider */
   --footer-link: #ddd0fb; /* royal 100 */
   --chart-soft: #baa0f8; /* royal 200 */
   --star: #e8262e; /* bright fire red */
   --logo-red: #c8102e; /* wordmark on light surfaces */
   --logo-red-on-dark: #ff6b6b; /* wordmark on royal */
+  --bloom: #7209b7; /* indigo bloom: hero slide, white text */
+  --sapphire: #2742d6; /* electric sapphire: hero slide, white text */
+  --stripe: #000000; /* black bar at the very top of the storefront */
+
+  /* Corners are 8px everywhere, Astryx components included (pills and circles too). */
+  --radius-inner: 4px;
+  --radius-element: 8px;
+  --radius-container: 8px;
+  --radius-page: 8px;
+  --radius-chat: 8px;
+  --radius-full: 8px;
 
   --color-text-primary: var(--text-primary);
   --color-text-secondary: var(--text-muted);
@@ -61,7 +72,11 @@
 }
 
 @theme inline {
+  --radius-lg: 0.5rem;
   --color-ink: var(--text-primary);
+  --color-stripe: var(--stripe);
+  --color-bloom: var(--bloom);
+  --color-sapphire: var(--sapphire);
   --color-brand: var(--brand);
   --color-brand-hover: var(--brand-hover);
   --color-cta: var(--cta);
@@ -137,6 +152,59 @@ button,
 /* Unlayered so it wins over the text-logo utility on dark surfaces. */
 .on-dark .text-logo {
   color: var(--logo-red-on-dark);
+}
+/* One color per category, all dark enough for white text. Use with `bg-(--cat)`. */
+.cat-todo {
+  --cat: #320b8e;
+}
+.cat-frutas {
+  --cat: #c2500a;
+}
+.cat-verduras {
+  --cat: #1b7a38;
+}
+.cat-lacteos {
+  --cat: #1d5fd1;
+}
+.cat-panaderia {
+  --cat: #8a5a2b;
+}
+.cat-carniceria {
+  --cat: #7a0c1e;
+}
+.cat-quesos-fiambres {
+  --cat: #8a6500;
+}
+.cat-comidas {
+  --cat: #0f766e;
+}
+.cat-almacen {
+  --cat: #5c3a21;
+}
+.cat-golosinas {
+  --cat: #b0246a;
+}
+.cat-limpieza {
+  --cat: #0e7490;
+}
+.cat-electro {
+  --cat: #3f4a5a;
+}
+.cat-ofertas {
+  --cat: #c8102e;
+}
+/* A small lift for pointers only; touch screens keep the press feedback. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hover-lift {
+    transition: transform 180ms var(--ease-out);
+  }
+  .hover-lift:hover {
+    transform: translateY(-3px);
+  }
+}
+/* Every card carries shadow-card: soft white, lifted off the smoke white page. */
+.shadow-card:not(.on-dark) {
+  background-color: var(--surface-white);
 }
 /* The pick list prints in black ink only, whatever the theme colors headings. */
 @media print {

@@ -16,3 +16,26 @@ From Wikimedia Commons, public domain or CC0. Files are named by EAN-13.
 | 2000000000107 | naranja | CC0 | https://commons.wikimedia.org/wiki/File:Orange_Fruit_(Unsplash).jpg |
 
 `hero-fresas.png` is the home banner: the strawberry photo (2000000000039, CC0) with its background removed.
+
+## Banners
+
+- `public/banners/familia.jpg`: "Family Breakfast", StockSnap id LMR0DZI8W8, CC0 (found through Openverse). https://cdn.stocksnap.io/img-thumbs/960w/LMR0DZI8W8.jpg
+
+## Added sample products
+
+| EAN | Product | License | Source |
+|---|---|---|---|
+| 2000000000114 | Leche entera | CC0 | https://stocksnap.io/photo/milk-bottle-YFZUAHJV1M |
+| 2000000000121 | Yogur con frutas | CC0 | https://stocksnap.io/photo/granola-yogurt-QL0I5DPNGX |
+| 2000000000138 | Yogur con arándanos | CC0 | https://stocksnap.io/photo/yogurt-granola-ELZKUZYJK0 |
+| 2000000000145 | Pan de campo | CC0 | https://commons.wikimedia.org/wiki/File:Artisan_Loaves_of_Bread_(Unsplash).jpg |
+| 2000000000152 | Croissant de manteca | CC0 | https://commons.wikimedia.org/w/index.php?curid=17724806 |
+| 2000000000169 | Medialunas y panes surtidos | CC0 | https://stocksnap.io/photo/croissants-pastries-3D35639910 |
+| 2000000000176 | Cortes de cerdo | CC0 | https://www.rawpixel.com/image/5803702/photo-image-public-domain-red |
+| 2000000000183 | Queso semiduro | CC0 | https://stocksnap.io/photo/cheese-food-ABFRSZL8XB |
+| 2000000000190 | Picada de fiambres | CC0 | https://stocksnap.io/photo/food-gourmet-Z19QDPAJUX |
+| 2000000000206 | Ensalada completa | CC0 | https://stocksnap.io/photo/salad-bowl-PLOA1CWIRK |
+| 2000000000213 | Pizza de vegetales | CC0 | https://stocksnap.io/photo/pizza-food-R0YJRQ45E0 |
+| 2000000000220 | Caramelos frutales | CC0 | https://commons.wikimedia.org/wiki/File:Colorful_juice_cubes_gummy_candy.jpg |
+| 2000000000237 | Gomitas surtidas | Public domain | https://commons.wikimedia.org/wiki/File:Ferrara-Candy-Jujubes.jpg |
+| 2000000000244 | Chicles surtidos | Public domain | https://commons.wikimedia.org/wiki/File:Chiclets-Candies.jpg |

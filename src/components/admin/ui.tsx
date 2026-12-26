@@ -1,5 +1,5 @@
 // relative: contains the screen-reader-only text inside horizontally scrolling tables.
-export const panel = "relative rounded-2xl bg-card p-5 shadow-card";
+export const panel = "relative rounded-lg bg-card p-5 shadow-card";
 
 export function AdminTitle({ children, action }: { children: React.ReactNode; action?: React.ReactNode }) {
   return (

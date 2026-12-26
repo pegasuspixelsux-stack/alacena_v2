@@ -20,7 +20,7 @@ export default function CarritoPage() {
             <div className="min-w-0 lg:col-span-8">
               <CartLines />
             </div>
-            <section aria-label="Resumen" className="flex flex-col gap-4 rounded-2xl bg-card p-4 shadow-card lg:sticky lg:top-6 lg:col-span-4">
+            <section aria-label="Resumen" className="flex flex-col gap-4 rounded-lg bg-card p-4 shadow-card lg:sticky lg:top-6 lg:col-span-4">
               <Totals subtotal={subtotal} delivery={delivery} total={total} />
               <Button label="Proceder al Pago" variant="primary" size="lg" width="100%" href="/checkout" />
             </section>

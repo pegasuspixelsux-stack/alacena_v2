@@ -33,10 +33,17 @@ export const reorderLists = [
 ];
 
 export const categories: { id: CategoryId; label: string }[] = [
-  { id: "cafe-te", label: "Café y Té" },
   { id: "frutas", label: "Frutas" },
   { id: "verduras", label: "Verduras" },
-  { id: "carnes", label: "Carnes" },
+  { id: "lacteos", label: "Lácteos" },
+  { id: "panaderia", label: "Panadería" },
+  { id: "carniceria", label: "Carnicería" },
+  { id: "quesos-fiambres", label: "Quesos y Fiambres" },
+  { id: "comidas", label: "Comidas Preparadas" },
+  { id: "almacen", label: "Almacén" },
+  { id: "golosinas", label: "Golosinas" },
+  { id: "limpieza", label: "Limpieza" },
+  { id: "electro", label: "Electrodomésticos" },
 ];
 
 function product(
@@ -52,21 +59,35 @@ function product(
   description: string,
 ): Product {
   const ean = inStoreEan(Number(id));
-  const caseSize = categoryId === "carnes" ? 5 : categoryId === "cafe-te" ? 6 : 10;
+  const caseSize = categoryId === "carniceria" ? 5 : categoryId === "almacen" ? 6 : 10;
   return { id, ean, name, categoryId, price, caseSize, unit, image: `/products/${ean}.jpg`, vendor, rating, reviewCount, tags, description, isAvailable: true };
 }
 
 export const products: Product[] = [
-  product("1", "Aguacate Hass", "verduras", 136, "Malla de 4", "Huerta del Valle", 4.8, 214, ["popular", "tendencia"], "Cremosos y en su punto. Seleccionados a mano para que lleguen listos para comer en uno o dos días."),
-  product("2", "Café de altura molido", "cafe-te", 356, "Bolsa de 340 g", "Tostaduría Niebla", 4.9, 388, ["popular", "tienda"], "Tueste medio con notas de cacao y caña. Molienda para cafetera de filtro."),
+  product("1", "Aguacate Hass", "verduras", 136, "Malla de 4", "Huerta del Valle", 4.8, 214, ["popular", "tendencia", "oferta"], "Cremosos y en su punto. Seleccionados a mano para que lleguen listos para comer en uno o dos días."),
+  product("2", "Café de altura molido", "almacen", 356, "Bolsa de 340 g", "Tostaduría Niebla", 4.9, 388, ["popular", "tienda", "oferta"], "Tueste medio con notas de cacao y caña. Molienda para cafetera de filtro."),
   product("3", "Fresas frescas", "frutas", 168, "Caja de 500 g", "Huerta del Valle", 4.6, 167, ["popular", "oferta"], "Dulces y firmes, cosechadas esta semana. Guárdalas en frío y lávalas justo antes de comer."),
-  product("4", "Bistec de res", "carnes", 390, "500 g", "Carnicería Don Julio", 4.7, 92, ["popular"], "Corte limpio y parejo, listo para la plancha. Se entrega refrigerado."),
+  product("4", "Bistec de res", "carniceria", 390, "500 g", "Carnicería Don Julio", 4.7, 92, ["popular", "oferta"], "Corte limpio y parejo, listo para la plancha. Se entrega refrigerado."),
   product("5", "Plátano maduro", "frutas", 72, "Racimo de 6", "Mercado Central", 4.5, 301, ["popular", "tendencia", "oferta"], "Maduros y dulces, ideales para el desayuno o para freír."),
-  product("6", "Tomate de rama", "verduras", 92, "1 kg", "Huerta del Valle", 4.4, 143, ["tienda"], "Tomates jugosos en rama, con buen aroma. Perfectos para ensaladas y salsas."),
-  product("7", "Té verde en hojas", "cafe-te", 260, "Lata de 100 g", "Casa Brisa", 4.7, 58, ["nuevo"], "Hoja entera de sabor suave y herbal. Infusiona tres minutos sin hervir el agua."),
+  product("6", "Tomate de rama", "verduras", 92, "1 kg", "Huerta del Valle", 4.4, 143, ["tienda", "oferta"], "Tomates jugosos en rama, con buen aroma. Perfectos para ensaladas y salsas."),
+  product("7", "Té verde en hojas", "almacen", 260, "Lata de 100 g", "Casa Brisa", 4.7, 58, ["nuevo"], "Hoja entera de sabor suave y herbal. Infusiona tres minutos sin hervir el agua."),
   product("8", "Zanahoria orgánica", "verduras", 64, "Atado de 500 g", "Mercado Central", 4.3, 77, ["nuevo"], "Crujientes y con hoja, cultivadas sin pesticidas sintéticos."),
-  product("9", "Pechuga de pollo", "carnes", 288, "600 g", "Carnicería Don Julio", 4.6, 120, ["tienda", "nuevo"], "Sin hueso ni piel, empacada el mismo día."),
+  product("9", "Pechuga de pollo", "carniceria", 288, "600 g", "Carnicería Don Julio", 4.6, 120, ["tienda", "nuevo"], "Sin hueso ni piel, empacada el mismo día."),
   product("10", "Naranja para jugo", "frutas", 124, "Bolsa de 2 kg", "Mercado Central", 4.5, 188, ["tendencia"], "Con mucho jugo y poca semilla."),
+  product("11", "Leche entera", "lacteos", 58, "Botella de 1 L", "Tambo La Loma", 4.6, 51, ["nuevo"], "Leche entera pasteurizada, se entrega refrigerada."),
+  product("12", "Yogur con frutas", "lacteos", 96, "Pote de 400 g", "Tambo La Loma", 4.6, 52, ["nuevo"], "Yogur cremoso con durazno, frutillas y granola."),
+  product("13", "Yogur con arándanos", "lacteos", 104, "Pote de 400 g", "Tambo La Loma", 4.6, 53, ["nuevo"], "Yogur natural con arándanos y granola crocante."),
+  product("14", "Pan de campo", "panaderia", 118, "Hogaza de 600 g", "Panadería Central", 4.6, 54, ["nuevo"], "Masa madre y corteza crujiente, horneado en el día."),
+  product("15", "Croissant de manteca", "panaderia", 64, "Unidad", "Panadería Central", 4.6, 55, ["nuevo"], "Hojaldrado y dorado, ideal para el desayuno."),
+  product("16", "Medialunas y panes surtidos", "panaderia", 210, "Canasta de 8", "Panadería Central", 4.6, 56, ["nuevo"], "Surtido para compartir en el desayuno o la merienda."),
+  product("17", "Cortes de cerdo", "carniceria", 320, "700 g", "Carnicería Don Julio", 4.6, 57, ["nuevo"], "Cortes frescos, se entregan refrigerados."),
+  product("18", "Queso semiduro", "quesos-fiambres", 290, "Horma de 500 g", "Quesería del Este", 4.6, 58, ["nuevo"], "Estacionado, de sabor suave y buena miga."),
+  product("19", "Picada de fiambres", "quesos-fiambres", 420, "Tabla para 2", "Quesería del Este", 4.6, 59, ["nuevo"], "Fiambres en fetas con aceitunas y pan."),
+  product("20", "Ensalada completa", "comidas", 260, "Bol de 450 g", "Rotisería Alacena", 4.6, 60, ["nuevo"], "Hojas verdes, queso y vegetales, lista para comer."),
+  product("21", "Pizza de vegetales", "comidas", 390, "8 porciones", "Rotisería Alacena", 4.6, 61, ["nuevo"], "Con tomate, choclo y aceitunas, para calentar y servir."),
+  product("22", "Caramelos frutales", "golosinas", 72, "Bolsa de 200 g", "Dulces del Sur", 4.6, 62, ["nuevo"], "Caramelos blandos de sabores surtidos."),
+  product("23", "Gomitas surtidas", "golosinas", 85, "Bolsa de 250 g", "Dulces del Sur", 4.6, 63, ["nuevo"], "Gomitas de colores con sabor a fruta."),
+  product("24", "Chicles surtidos", "golosinas", 55, "Bolsa de 150 g", "Dulces del Sur", 4.6, 64, ["nuevo"], "Pastillas de chicle de colores."),
 ];
 
 export const drivers: Driver[] = [

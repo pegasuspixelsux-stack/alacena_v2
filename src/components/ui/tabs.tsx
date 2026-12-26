@@ -28,7 +28,7 @@ export function Tabs<T extends string>({
   }
 
   return (
-    <div ref={list} role="tablist" aria-label={label} onKeyDown={onKeyDown} className="flex rounded-full bg-card p-1 shadow-card">
+    <div ref={list} role="tablist" aria-label={label} onKeyDown={onKeyDown} className="flex rounded-lg bg-card p-1 shadow-card">
       {options.map((option) => {
         const isSelected = option.id === value;
         return (
@@ -39,12 +39,12 @@ export function Tabs<T extends string>({
             aria-selected={isSelected}
             tabIndex={isSelected ? 0 : -1}
             onClick={() => onChange(option.id)}
-            className={`press relative min-h-11 flex-1 rounded-full px-2 py-1 text-xs leading-tight font-semibold sm:text-sm ${isSelected ? "text-card" : "text-quiet"}`}
+            className={`press relative min-h-11 flex-1 rounded-lg px-2 py-1 text-xs leading-tight font-semibold sm:text-sm ${isSelected ? "text-card" : "text-quiet"}`}
           >
             {isSelected && (
               <motion.span
                 layoutId={indicator}
-                className="absolute inset-0 rounded-full bg-brand"
+                className="absolute inset-0 rounded-lg bg-brand"
                 transition={{ type: "spring", duration: 0.4, bounce: 0.15 }}
               />
             )}

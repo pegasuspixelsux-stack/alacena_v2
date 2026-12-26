@@ -68,7 +68,7 @@ export function Sheet({
               transition={drawer}
             />
             <motion.div
-              className="relative flex max-h-[85dvh] w-full flex-col rounded-t-3xl bg-card text-ink md:h-full md:max-h-none md:w-[26rem] md:rounded-l-3xl md:rounded-tr-none"
+              className="relative flex max-h-[85dvh] w-full flex-col rounded-t-lg bg-card text-ink md:h-full md:max-h-none md:w-[26rem] md:rounded-l-lg md:rounded-tr-none"
               initial={{ transform: hidden }}
               animate={{ transform: "translate(0%, 0%)" }}
               exit={{ transform: hidden }}
@@ -83,7 +83,7 @@ export function Sheet({
               }}
             >
               <div className="cursor-grab touch-none px-5 pt-3 md:invisible" onPointerDown={(event) => drag.start(event)}>
-                <div aria-hidden className="mx-auto h-1 w-10 rounded-full bg-line" />
+                <div aria-hidden className="mx-auto h-1 w-10 rounded-lg bg-line" />
               </div>
               <div className="flex items-center justify-between gap-3 px-5 pt-3 pb-2">
                 <h2 className="text-lg font-bold">{title}</h2>

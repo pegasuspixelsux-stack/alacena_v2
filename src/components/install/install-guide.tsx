@@ -7,7 +7,7 @@ import { useInstallPrompt } from "@/components/install/install-prompt";
 import { container, PageTitle } from "@/components/shop/screen";
 import { Shell } from "@/components/shop/shell";
 
-const card = "rounded-2xl bg-card p-5 shadow-card";
+const card = "rounded-lg bg-card p-5 shadow-card";
 
 function useIsStandalone() {
   return useSyncExternalStore(
@@ -24,7 +24,7 @@ export function InstallGuide({ app }: { app: "choferes" | "tienda" }) {
   const name = app === "choferes" ? "Alacena Choferes" : "Alacena";
 
   return (
-    <Shell hasSearch={false}>
+    <Shell>
       <div className={container}>
         <PageTitle title="Instalá el acceso directo de Alacena" backHref="/" />
         <p className="max-w-2xl leading-relaxed">

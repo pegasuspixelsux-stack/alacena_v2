@@ -17,7 +17,7 @@ export default function CuentaPage() {
   const [references, setReferences] = useState("");
 
   return (
-    <Shell active="cuenta" hasSearch={false}>
+    <Shell active="cuenta">
       <div className={container}>
         <PageTitle title="Cuenta" backHref="/" />
         {!account ? (
@@ -29,12 +29,12 @@ export default function CuentaPage() {
           )
         ) : (
           <div className="grid items-start gap-4 lg:grid-cols-2 lg:gap-8">
-            <section className="rounded-2xl bg-card p-5 shadow-card">
+            <section className="rounded-lg bg-card p-5 shadow-card">
               <h2 className="text-lg font-bold">Hola, {account.name}</h2>
               <p className="mb-4 text-sm text-quiet">{account.email}</p>
               <Button label="Cerrar sesión" onClick={signOutCustomer} />
             </section>
-            <section className="rounded-2xl bg-card p-5 shadow-card">
+            <section className="rounded-lg bg-card p-5 shadow-card">
               <h2 className="mb-3 text-lg font-bold">Direcciones guardadas</h2>
               <ul className="mb-4 flex flex-col gap-2">
                 {addresses.filter((a) => a.userId === account.id).map((a) => (
