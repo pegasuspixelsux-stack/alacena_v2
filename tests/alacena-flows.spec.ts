@@ -9,11 +9,13 @@ const viewports = [
 
 async function open(page: Page, path: string) {
   await page.goto(path);
-  await page.waitForLoadState("networkidle");
+  // Best effort: Playwright can miss "idle" when a navigation drops an in-flight prefetch.
+  await page.waitForLoadState("networkidle", { timeout: 5000 }).catch(() => {});
 }
 
 async function shot(page: Page, name: string) {
-  await page.waitForLoadState("networkidle");
+  // Best effort: Playwright can miss "idle" when a navigation drops an in-flight prefetch.
+  await page.waitForLoadState("networkidle", { timeout: 5000 }).catch(() => {});
   await page.screenshot({ path: `test-results/screens/${name}.png`, animations: "disabled" });
 }
 
@@ -87,7 +89,7 @@ test("visitante: navega sin iniciar sesión y compra como invitado", async ({ pa
     await expect(page.getByText(/Camila|Hola,/)).toHaveCount(0);
   }
   await open(page, "/");
-  await expect(page.getByRole("link", { name: "Alacena" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Alacena", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Frutas", exact: true }).first().click();
   await page.getByRole("button", { name: "Agregar Fresas frescas al carrito" }).first().click();
   await page.getByRole("button", { name: /Carrito$/ }).click();

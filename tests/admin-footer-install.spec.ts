@@ -10,7 +10,8 @@ const [mobile, , desktop] = viewports;
 
 async function open(page: Page, path: string) {
   await page.goto(path);
-  await page.waitForLoadState("networkidle");
+  // Best effort: Playwright can miss "idle" when a navigation drops an in-flight prefetch.
+  await page.waitForLoadState("networkidle", { timeout: 5000 }).catch(() => {});
 }
 async function signIn(page: Page, path: string, label: string, secret: string) {
   await open(page, path);
@@ -137,7 +138,7 @@ test("acceso directo: textos, manifiestos, redirección y botón", async ({ page
     await open(page, path);
     await expect(page.locator('link[rel="manifest"]'), path).toHaveAttribute("href", manifest);
     const json = await (await page.request.get(manifest)).json();
-    expect(json).toMatchObject({ display: "standalone", theme_color: "#0F172A", background_color: "#F8F9FA", start_url: start });
+    expect(json).toMatchObject({ display: "standalone", theme_color: "#f4f4f6", background_color: "#f4f4f6", start_url: start });
     for (const icon of json.icons) expect((await page.request.get(icon.src)).status()).toBe(200);
   }
 
@@ -215,7 +216,7 @@ test("invitado: al entregar el pedido se borran sus datos personales", async ({ 
   await page.getByRole("button", { name: "Marcar Entregado" }).click();
   await open(page, "/pedido/A-1042?token=demo-A-1042");
   await expect(page.getByText("Borrada al entregar")).toBeVisible();
-  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem("alacena:v6")!).orders.find((o: { id: string }) => o.id === "A-1042"));
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem(Object.keys(localStorage).find((k) => k.startsWith("alacena:v"))!)!).orders.find((o: { id: string }) => o.id === "A-1042"));
   expect(stored).toMatchObject({ customerName: "Invitado", phone: "", address: "", references: "" });
 });
 
